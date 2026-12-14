@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Theme — Midnight Blue & Electric Blue Design System */
+  --color-canvas: #F6F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-ink: #0B1730;
+  --color-ink-muted: #64748B;
+  --color-brand: #147DFF;
+  --color-brand-hover: #0F67D9;
+  --color-sky: #38BDF8;
+  --color-blue-soft: #EAF2FF;
+  --color-border: #E2E8F0;
+
+  /* Compatibility aliases mapped to the light palette */
+  --color-navy: #F6F8FC;
+  --color-navy-light: #FFFFFF;
+  --color-navy-lighter: #F1F5F9;
+  --color-accent: #147DFF;
+  --color-accent-cyan: #38BDF8;
+  --color-accent-blue: #147DFF;
+  --color-accent-tint: #EAF2FF;
+  --color-slate-light: #0B1730;
+  --color-slate-bright: #0B1730;
+  --color-slate: #64748B;
+  --color-slate-muted: #94A3B8;
+  --color-border-subtle: #E2E8F0;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Sora", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+:root {
+  --bg-primary: #F6F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --bg-soft-blue: #EAF2FF;
+  --color-accent-primary: #147DFF;
+  --color-accent-secondary: #38BDF8;
+  --text-primary: #0B1730;
+  --text-secondary: #64748B;
+  --border-subtle: #E2E8F0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    letter-spacing: -0.025em;
+  }
+
+  a,
+  button {
+    outline-color: var(--color-accent-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border: 2px solid var(--bg-primary);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(20, 125, 255, 0.55);
+  }
+}
+
+@layer components {
+  .ambient-hero,
+  .ambient-about,
+  .ambient-projects,
+  .ambient-contact {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ambient-hero::before,
+  .ambient-about::before,
+  .ambient-projects::before,
+  .ambient-contact::before {
+    content: "";
+    position: absolute;
+    inset: -1.5rem 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .ambient-hero::before,
+    .ambient-about::before,
+    .ambient-projects::before,
+    .ambient-contact::before {
+      inset: -2.5rem -1.5rem;
+    }
+  }
+
+  /* Restrained soft blue light accents on light canvas */
+  .ambient-hero::before {
+    background: radial-gradient(
+      62% 58% at 78% 20%,
+      rgba(234, 242, 255, 0.9) 0%,
+      rgba(56, 189, 248, 0.08) 45%,
+      transparent 75%
+    );
+  }
+
+  .ambient-about::before {
+    background: radial-gradient(
+      60% 55% at 18% 24%,
+      rgba(234, 242, 255, 0.65) 0%,
+      rgba(20, 125, 255, 0.03) 50%,
+      transparent 76%
+    );
+  }
+
+  .ambient-projects::before {
+    background: radial-gradient(
+      70% 60% at 50% 35%,
+      rgba(234, 242, 255, 0.6) 0%,
+      rgba(56, 189, 248, 0.04) 50%,
+      transparent 78%
+    );
+  }
+
+  .ambient-contact::before {
+    background: radial-gradient(
+      58% 58% at 24% 42%,
+      rgba(234, 242, 255, 0.75) 0%,
+      rgba(20, 125, 255, 0.04) 48%,
+      transparent 75%
+    );
+  }
+
+  .section-heading-rule {
+    position: relative;
+  }
+
+  .section-heading-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 3.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      #147DFF 0%,
+      #38BDF8 65%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
