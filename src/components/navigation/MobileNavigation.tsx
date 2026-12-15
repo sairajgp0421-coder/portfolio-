@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 import type { NavItem, SectionId, SocialLinkItem } from '@/types';
 import { cn } from '@/utils/cn';
 import { scrollToSection, scrollToTop } from '@/utils/scroll';
@@ -11,6 +11,7 @@ interface MobileNavigationProps {
   navItems: readonly NavItem[];
   socialLinks: readonly SocialLinkItem[];
   activeSection: SectionId;
+  onOpenResume?: () => void;
 }
 
 /**
@@ -22,6 +23,7 @@ export function MobileNavigation({
   navItems,
   socialLinks,
   activeSection,
+  onOpenResume,
 }: MobileNavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -72,6 +74,23 @@ export function MobileNavigation({
     event.preventDefault();
     setIsOpen(false);
     scrollToTop();
+  };
+
+  const handleResumeClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setIsOpen(false);
+    if (
+      !onOpenResume ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    onOpenResume();
   };
 
   return (
@@ -156,6 +175,25 @@ export function MobileNavigation({
                   </li>
                 );
               })}
+
+              <li>
+                <a
+                  href="/resume"
+                  onClick={handleResumeClick}
+                  className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-surface-muted hover:text-brand"
+                >
+                  <span className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="h-0.5 w-4 rounded-full bg-slate-muted transition-all duration-200"
+                    />
+                    <span className="inline-flex items-center gap-1.5">
+                      <FileText className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+                      <span>Resume</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
             </ul>
 
             <div className="mt-5 border-t border-border pt-4">

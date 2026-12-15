@@ -14,6 +14,7 @@ interface MainLayoutProps {
   navItems: readonly NavItem[];
   socialLinks: readonly SocialLinkItem[];
   activeSection: SectionId;
+  onOpenResume?: () => void;
   children: ReactNode;
 }
 
@@ -26,6 +27,7 @@ export function MainLayout({
   navItems,
   socialLinks,
   activeSection,
+  onOpenResume,
   children,
 }: MainLayoutProps) {
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -58,6 +60,7 @@ export function MainLayout({
         navItems={navItems}
         socialLinks={socialLinks}
         activeSection={activeSection}
+        onOpenResume={onOpenResume}
       />
 
       <div className="mx-auto min-h-screen max-w-[1280px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-24">
@@ -67,6 +70,7 @@ export function MainLayout({
             navItems={navItems}
             socialLinks={socialLinks}
             activeSection={activeSection}
+            onOpenResume={onOpenResume}
           />
 
           <main

@@ -10,6 +10,7 @@ import { HERO_CONTENT, SITE_IDENTITY } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { WelcomePage } from '@/pages/WelcomePage';
+import { ResumePage } from '@/pages/ResumePage';
 import { HeroSection } from '@/sections/HeroSection';
 import { AboutSection } from '@/sections/AboutSection';
 import { MyJourneySection } from '@/sections/MyJourneySection';
@@ -17,7 +18,7 @@ import { ProjectsSection } from '@/sections/ProjectsSection';
 import { SkillsSection } from '@/sections/SkillsSection';
 import { ContactSection } from '@/sections/ContactSection';
 
-type AppRoute = 'welcome' | 'portfolio';
+type AppRoute = 'welcome' | 'portfolio' | 'resume';
 
 const LEGACY_HASH_MAP: Record<string, string> = {
   projects: 'work',
@@ -39,6 +40,10 @@ function resolveRoute(): AppRoute {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash.replace(/^#/, '');
 
+  if (pathname === '/resume' || pathname.startsWith('/resume/')) {
+    return 'resume';
+  }
+
   if (
     pathname === '/portfolio' ||
     pathname.startsWith('/portfolio/') ||
@@ -50,7 +55,11 @@ function resolveRoute(): AppRoute {
   return 'welcome';
 }
 
-function PortfolioView() {
+interface PortfolioViewProps {
+  onOpenResume: () => void;
+}
+
+function PortfolioView({ onOpenResume }: PortfolioViewProps) {
   const sectionIds = useMemo(
     () => NAV_ITEMS.map((item) => item.id),
     []
@@ -76,6 +85,7 @@ function PortfolioView() {
       navItems={NAV_ITEMS}
       socialLinks={SOCIAL_LINKS}
       activeSection={activeSection}
+      onOpenResume={onOpenResume}
     >
       <HeroSection content={HERO_CONTENT} />
 
@@ -107,6 +117,13 @@ function AppContent() {
     };
   }, []);
 
+  useEffect(() => {
+    document.title =
+      route === 'resume'
+        ? 'Sairaj Prajapati — Resume'
+        : 'Sairaj Prajapati | Full-Stack Web Developer';
+  }, [route]);
+
   const navigateTo = useCallback((targetRoute: AppRoute, targetPath: string) => {
     if (window.location.pathname !== targetPath) {
       window.history.pushState({ view: targetRoute }, '', targetPath);
@@ -117,6 +134,10 @@ function AppContent() {
 
   const handleExplorePortfolio = useCallback(() => {
     navigateTo('portfolio', '/portfolio');
+  }, [navigateTo]);
+
+  const handleOpenResume = useCallback(() => {
+    navigateTo('resume', '/resume');
   }, [navigateTo]);
 
   return (
@@ -131,6 +152,16 @@ function AppContent() {
         >
           <WelcomePage onExplore={handleExplorePortfolio} />
         </motion.div>
+      ) : route === 'resume' ? (
+        <motion.div
+          key="resume"
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+        >
+          <ResumePage onBackToPortfolio={handleExplorePortfolio} />
+        </motion.div>
       ) : (
         <motion.div
           key="portfolio"
@@ -139,7 +170,7 @@ function AppContent() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
-          <PortfolioView />
+          <PortfolioView onOpenResume={handleOpenResume} />
         </motion.div>
       )}
     </AnimatePresence>
