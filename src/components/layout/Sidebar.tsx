@@ -9,7 +9,6 @@ interface SidebarProps {
   navItems: readonly NavItem[];
   socialLinks: readonly SocialLinkItem[];
   activeSection: SectionId;
-  onOpenResume?: () => void;
 }
 
 /**
@@ -21,7 +20,6 @@ export function Sidebar({
   navItems,
   socialLinks,
   activeSection,
-  onOpenResume,
 }: SidebarProps) {
   return (
     <aside
@@ -34,7 +32,6 @@ export function Sidebar({
         <NavigationMenu
           items={navItems}
           activeSection={activeSection}
-          onOpenResume={onOpenResume}
           className="mt-10 xl:mt-14"
         />
       </div>

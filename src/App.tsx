@@ -55,11 +55,7 @@ function resolveRoute(): AppRoute {
   return 'welcome';
 }
 
-interface PortfolioViewProps {
-  onOpenResume: () => void;
-}
-
-function PortfolioView({ onOpenResume }: PortfolioViewProps) {
+function PortfolioView() {
   const sectionIds = useMemo(
     () => NAV_ITEMS.map((item) => item.id),
     []
@@ -85,7 +81,6 @@ function PortfolioView({ onOpenResume }: PortfolioViewProps) {
       navItems={NAV_ITEMS}
       socialLinks={SOCIAL_LINKS}
       activeSection={activeSection}
-      onOpenResume={onOpenResume}
     >
       <HeroSection content={HERO_CONTENT} />
 
@@ -136,10 +131,6 @@ function AppContent() {
     navigateTo('portfolio', '/portfolio');
   }, [navigateTo]);
 
-  const handleOpenResume = useCallback(() => {
-    navigateTo('resume', '/resume');
-  }, [navigateTo]);
-
   return (
     <AnimatePresence mode="wait" initial={false}>
       {route === 'welcome' ? (
@@ -170,7 +161,7 @@ function AppContent() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
-          <PortfolioView onOpenResume={handleOpenResume} />
+          <PortfolioView />
         </motion.div>
       )}
     </AnimatePresence>

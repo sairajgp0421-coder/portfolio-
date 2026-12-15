@@ -1,5 +1,6 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, FileText } from 'lucide-react';
 import { FiGithub } from 'react-icons/fi';
+import { RESUME_PDF_URL } from '@/pages/ResumePage';
 import { scrollToTop } from '@/utils/scroll';
 
 interface FooterProps {
@@ -42,6 +43,21 @@ export function Footer({ ownerName, githubUrl }: FooterProps) {
                 />
               </a>
             )}
+
+            <a
+              href={RESUME_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Resume PDF (opens in a new tab)"
+              className="group inline-flex items-center gap-1.5 text-ink-muted transition-colors duration-200 hover:text-brand"
+            >
+              <FileText className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+              <span>Resume (PDF)</span>
+              <ArrowUpRight
+                className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
 

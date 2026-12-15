@@ -4,12 +4,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  FileText,
   Loader2,
   Mail,
   MapPin,
 } from 'lucide-react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import type { ContactContent, SocialLinkItem } from '@/types';
+import { RESUME_PDF_URL } from '@/pages/ResumePage';
 import {
   MESSAGE_MAX_LENGTH,
   hasFormErrors,
@@ -397,6 +399,21 @@ export function ContactSection({ content, socialLinks }: ContactSectionProps) {
             >
               <FiLinkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>LinkedIn</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a
+              href={RESUME_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Resume PDF (opens in a new tab)"
+              className="group inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-blue-soft hover:text-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <FileText className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+              <span>Resume (PDF)</span>
               <ArrowUpRight
                 className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
                 aria-hidden="true"

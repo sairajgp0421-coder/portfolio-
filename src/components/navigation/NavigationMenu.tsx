@@ -1,13 +1,13 @@
 import type { MouseEvent } from 'react';
-import { FileText } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import type { NavItem, SectionId } from '@/types';
+import { RESUME_PDF_URL } from '@/pages/ResumePage';
 import { cn } from '@/utils/cn';
 import { scrollToSection } from '@/utils/scroll';
 
 interface NavigationMenuProps {
   items: readonly NavItem[];
   activeSection: SectionId;
-  onOpenResume?: () => void;
   className?: string;
 }
 
@@ -18,7 +18,6 @@ interface NavigationMenuProps {
 export function NavigationMenu({
   items,
   activeSection,
-  onOpenResume,
   className,
 }: NavigationMenuProps) {
   const handleNavClick = (
@@ -27,22 +26,6 @@ export function NavigationMenu({
   ) => {
     event.preventDefault();
     scrollToSection(sectionId);
-  };
-
-  const handleResumeClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (
-      !onOpenResume ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    onOpenResume();
   };
 
   return (
@@ -85,8 +68,10 @@ export function NavigationMenu({
 
         <li>
           <a
-            href="/resume"
-            onClick={handleResumeClick}
+            href={RESUME_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Resume PDF (opens in a new tab)"
             className="group flex items-center py-2.5 focus-visible:outline-offset-4"
           >
             <span
@@ -96,6 +81,7 @@ export function NavigationMenu({
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted transition-colors duration-200 group-hover:text-brand group-focus-visible:text-brand motion-reduce:transition-none">
               <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Resume</span>
+              <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </span>
           </a>
         </li>

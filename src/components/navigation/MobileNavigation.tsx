@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FileText, Menu, X } from 'lucide-react';
+import { ArrowUpRight, FileText, Menu, X } from 'lucide-react';
 import type { NavItem, SectionId, SocialLinkItem } from '@/types';
+import { RESUME_PDF_URL } from '@/pages/ResumePage';
 import { cn } from '@/utils/cn';
 import { scrollToSection, scrollToTop } from '@/utils/scroll';
 import { SocialLinks } from '@/components/common/SocialLinks';
@@ -11,7 +12,6 @@ interface MobileNavigationProps {
   navItems: readonly NavItem[];
   socialLinks: readonly SocialLinkItem[];
   activeSection: SectionId;
-  onOpenResume?: () => void;
 }
 
 /**
@@ -23,7 +23,6 @@ export function MobileNavigation({
   navItems,
   socialLinks,
   activeSection,
-  onOpenResume,
 }: MobileNavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -74,23 +73,6 @@ export function MobileNavigation({
     event.preventDefault();
     setIsOpen(false);
     scrollToTop();
-  };
-
-  const handleResumeClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    setIsOpen(false);
-    if (
-      !onOpenResume ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    onOpenResume();
   };
 
   return (
@@ -178,8 +160,11 @@ export function MobileNavigation({
 
               <li>
                 <a
-                  href="/resume"
-                  onClick={handleResumeClick}
+                  href={RESUME_PDF_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="View Resume PDF (opens in a new tab)"
                   className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-surface-muted hover:text-brand"
                 >
                   <span className="flex items-center gap-3">
@@ -189,9 +174,10 @@ export function MobileNavigation({
                     />
                     <span className="inline-flex items-center gap-1.5">
                       <FileText className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
-                      <span>Resume</span>
+                      <span>Resume (PDF)</span>
                     </span>
                   </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 </a>
               </li>
             </ul>

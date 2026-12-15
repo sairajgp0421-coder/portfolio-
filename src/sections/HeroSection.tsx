@@ -1,9 +1,10 @@
 import type { MouseEvent } from 'react';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, MapPin } from 'lucide-react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import type { HeroContent } from '@/types';
 import { ABOUT_PROFILE } from '@/data/profile';
+import { RESUME_PDF_URL } from '@/pages/ResumePage';
 import { scrollToSection } from '@/utils/scroll';
 
 interface HeroSectionProps {
@@ -161,6 +162,21 @@ export function HeroSection({ content }: HeroSectionProps) {
             className="inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-5 py-2.5 text-xs font-semibold tracking-wide text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-blue-soft hover:text-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-sm"
           >
             <span>Get in Touch</span>
+          </a>
+
+          <a
+            href={RESUME_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Resume PDF (opens in a new tab)"
+            className="group inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-4 py-2.5 text-xs font-semibold tracking-wide text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-blue-soft hover:text-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-sm"
+          >
+            <FileText className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+            <span>View Resume</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+              aria-hidden="true"
+            />
           </a>
 
           <div className="ml-auto flex items-center gap-2">
