@@ -68,7 +68,7 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
       />
 
       <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2.5 px-4 py-3 sm:gap-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <a
               href="/portfolio"
@@ -79,7 +79,7 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
               <span>Back to Portfolio</span>
             </a>
 
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="hidden items-center gap-2 md:flex">
               <FileText className="h-4 w-4 text-brand" aria-hidden="true" />
               <span className="font-display text-sm font-semibold text-ink">
                 Sairaj Prajapati — Resume
@@ -87,7 +87,7 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
             <div
               role="group"
               aria-label="Resume zoom controls"
@@ -105,7 +105,7 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
 
               <span
                 aria-live="polite"
-                className="min-w-[3.25rem] text-center font-mono text-xs font-medium text-ink"
+                className="min-w-[3rem] text-center font-mono text-xs font-medium text-ink"
               >
                 {zoom}%
               </span>
@@ -136,7 +136,7 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
               href={RESUME_PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-3.5 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_8px_20px_-8px_rgba(20,125,255,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-sm"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-3.5 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_8px_20px_-8px_rgba(20,125,255,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-initial sm:text-sm"
             >
               <span>View Sairaj Prajapati Resume PDF</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
